@@ -54,6 +54,41 @@ Achou a folha? Ponha `?view=fullText` no fim do endereço da imagem: a transcri�
 - **Partículas contam:** com "dos" e sem "dos" dão listas diferentes. Com sobrenome **exato**, escreva como está no índice: "Silva" exato deu zero, e "Da Silva" exato trouxe os registros (27/12/2026). Há registro indexado sem a partícula, então tente dos dois jeitos.
 - **Lugar:** o registro pode estar indexado só como "Brasil". Deu zero? Tire o lugar.
 
+## Texto completo: a sintaxe que o site documenta
+
+O próprio FamilySearch publica a sintaxe da busca de texto completo, no botão **"DICAS DE PESQUISA"**, no alto da página de resultados. Ela não aparece em nenhum outro lugar do site, e vale a leitura:
+
+| Símbolo | O que faz | Exemplo |
+|---|---|---|
+| `"..."` | frase exata | `"Bento Jatobá"` |
+| espaço | **OU**, não E | `Bento Rita Belmiro` traz quem tiver qualquer um dos três |
+| `+palavra` | **E**: obriga a palavra a estar na página | `+Rita` |
+| `-palavra` | exclui a palavra | `-Bento` |
+| `?` | curinga de uma letra | `Jat?bá` |
+| `*` | curinga de raiz | `Curi*` acha Curió, Curiós, Curioso |
+
+**O espaço ser OU explica um fracasso comum:** procurar três irmãos de uma vez devolve a soma dos três, não a folha onde os três estão juntos. Quem não sabe disso lê a lista enorme e conclui que a busca não presta.
+
+### Dois irmãos de nome raro levam aos pais
+
+Quando não se sabe o nome do pai e da mãe, mas a família lembra de dois irmãos de **nome pouco comum**, procure os dois ao mesmo tempo, cada um com `+`. Dois nomes raros na mesma folha quase nunca é coincidência: é o assento de um deles, que nomeia o casal.
+
+Exemplo inventado: a família lembra dos irmãos Belmiro e Sabiá, mas ninguém sabe o nome dos pais. `Belmiro Sabiá`, com espaço, devolve milhares. `+Belmiro +Sabiá` devolve um punhado, e um deles é o batismo em que os dois aparecem — um como batizando, outro como padrinho — com o nome do pai e da mãe por extenso.
+
+*Engana:* as duas palavras podem cair em pessoas diferentes da mesma folha, e a transcrição automática erra nomes raros justamente por serem raros. Confira sempre na imagem.
+
+Testado em 29/12/2026, num estado do Nordeste: dois primeiros nomes incomuns de irmãos, buscados com espaço, deram 2.299 resultados; com `+` nos dois, deram 8.
+
+### Nome que também é palavra de reza
+
+Alguns primeiros nomes são, ao mesmo tempo, palavras do texto litúrgico: **Hosana, Glória, Conceição, Assunção, Natividade, Salve**. No texto completo eles aparecem em livros de batismo por causa do **rito**, não por causa de uma pessoa, e enchem a lista de falso positivo.
+
+Exemplo inventado: procurar a tia-avó Hosana num estado devolve centenas de folhas em que "hosana" é a palavra cantada na missa, e nenhuma é gente.
+
+O que fazer: nunca busque esse nome sozinho. Junte com `+` um sobrenome da família, ou um segundo nome raro, e conte com uma lista ainda suja. Se der, prefira buscar pelos irmãos de nome comum e achar a pessoa pelo assento deles.
+
+Testado em 29/12/2026, com um desses nomes: sozinho, 290 resultados num estado; somado a um sobrenome, 20, e vários ainda eram a palavra da reza.
+
 ## Imagens: os lugares ao redor
 O livro da sua cidade pode estar guardado com o nome de um distrito ou da cidade ao lado. Conferido em 27/12/2026:
 
@@ -80,7 +115,7 @@ Cada livro em Imagens tem um **guardião**, o arquivo que tem o original: uma di
 
 ## Não se engane
 - Espere a página carregar: 6 a 10 segundos no registro, até 30 no texto completo. Ler cedo dá zero falso.
-- "Faça sua busca novamente" é erro do site. Repita uma vez e anote como não pesquisado.
+- **"Faça sua busca novamente" é erro do site, e é intermitente.** A mesma busca que falha volta a funcionar sozinha. Antes de anotar como não pesquisado, **recarregue a mesma URL**, sem mudar nada: em 29/12/2026, uma busca de texto completo que recusou com "Inclua o sobrenome" devolveu os resultados na segunda carga, com os mesmos termos. Só anote como não pesquisado se falhar duas ou três vezes seguidas.
 - As palavras com `+` podem ser de pessoas diferentes da mesma folha.
 - A coleção "Brasil, Registros de Cemitérios" pode trazer a mesma pessoa duas vezes, com cidades de estados diferentes. Vimos isso em dois casos, em dezembro de 2026. Não use o lugar dela sem conferir no óbito.
 - **O índice pode pôr o registro no estado errado.** Vimos um casamento de São Leopoldo, no Rio Grande do Sul, indexado como do Maranhão e com o ano anterior. A busca com cidade e ano deu zero, e a busca só pelos nomes também não mostrou o casamento na primeira página. O que resolveu foi folhear:
