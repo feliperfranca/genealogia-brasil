@@ -1,6 +1,6 @@
 # Rio Grande do Sul
 
-Quem conferiu e quando: brunomartinsmv, dezembro de 2026. Os passo a passo com data de 28/12/2026 (APERS, colonos, casamentos da colônia alemã) e os avisos sobre Campestre e São Francisco dos Casais são de [henriquedpl](https://github.com/henriquedpl). Endereços abertos conferidos via HTTP em 27/12/2026; fontes que pedem login ou atendimento à distância estão marcadas na coluna Controle.
+Quem conferiu e quando: brunomartinsmv, dezembro de 2026. Os passo a passo com data de 28/12/2026 (APERS, colonos, casamentos da colônia alemã) e os avisos sobre Campestre e São Francisco dos Casais são de [henriquedpl](https://github.com/henriquedpl). As outras partes dizem de quem é a dica. Endereços abertos conferidos via HTTP em 27/12/2026; fontes que pedem login ou atendimento à distância estão marcadas na coluna Controle.
 
 ## Pela internet
 
@@ -11,6 +11,7 @@ Quem conferiu e quando: brunomartinsmv, dezembro de 2026. Os passo a passo com d
 | [Acervo da DRT-RS na UFPel](https://wp.ufpel.edu.br/acervosdocumentaisndh/delegacia-regional-do-trabalho/) | Cerca de 630 mil fichas de pedido de carteira de trabalho no RS (1933 a 1968), com pais, data e lugar de nascimento, estado civil, filhos, profissão, firma e foto | Parte (1933 a 1944, cerca de 46 mil fichas) está em banco de dados no Núcleo de Documentação Histórica da UFPel (Pelotas). Confirme se há atendimento à distância na página de contato | endereço abriu em 27/12/2026; não testado com pedido |
 | FamilySearch, Igreja Católica (1738 a 1952), Registro Civil (1810 a 2022) e Registros Diversos do RS (1748 a 1998) | Batismos, casamentos e óbitos católicos, livros civis (incluindo cópias de cartórios no APERS), escrituras e registros de escravizados | Conta grátis no navegador ([Pesquisar no FamilySearch](https://www.familysearch.org/pt/search/)). O RS tem cobertura forte tanto no civil quanto no paroquial; para colônias alemãs, procure também livros de igrejas evangélicas/luteranas no Catálogo | exige login no navegador; não testado aqui |
 | [Relação de colonos chegados e destinos](https://www.familysearch.org/search/film/008162683?cat=1148359), códice C234 do AHRS, no FamilySearch | Colonos chegados a Porto Alegre de 1857 a 1863: navio, dia, chefe da família, nacionalidade, religião, profissão, número de pessoas por sexo e idade, destino e quem trouxe | Conta grátis. [Passo a passo, com o índice por sobrenome](#colonos-chegados-a-porto-alegre-de-1857-a-1863) | lido em 28/12/2026: parte do índice e quatro páginas do livro |
+| [Entrada de imigrantes em São Leopoldo](https://www.familysearch.org/search/film/008162683?cat=1148359), no mesmo filme | Quem chegou à colônia, família por família, com o dia. Vi folhas de 1825 a 1829 | Conta grátis. [Passo a passo](#chegada-a-são-leopoldo-quem-veio-no-mesmo-grupo) | lido em 28/12/2026: imagens 22 a 26, 34 a 50 e 61 |
 | [Lista de colonos de São Leopoldo, 1848](https://www.familysearch.org/search/film/008162683?cat=1148359), no mesmo filme | Cada casa, por picada e lote: nome, idade, profissão, religião e país de todas as pessoas | Conta grátis. [Passo a passo](#colonos-de-são-leopoldo-em-1848-casa-por-casa) | lido em 28/12/2026: cerca de 25 imagens |
 | [Caminhos de Lomba Grande](https://caminhosdelombagrande.com.br/blog), site de história local | Lomba Grande, distrito de Novo Hamburgo que foi de São Leopoldo: lista de cerca de 120 povoadores alemães de 1824 a 1849 e artigos sobre famílias, alguns com aviso de morte traduzido | Grátis, sem conta. [Passo a passo](#lomba-grande-os-povoadores-alemães-de-1824-a-1849) | testado em 28/12/2026: vários sobrenomes já conhecidos no lugar estavam na lista |
 | Recenseamento de 1920, donos de terra do RS, na Biblioteca do IBGE: volumes [1](https://biblioteca.ibge.gov.br/visualizacao/livros/liv16383_v1.pdf) (Alfredo Chaves, Bento Gonçalves) e [2](https://biblioteca.ibge.gov.br/visualizacao/livros/liv16383_v2.pdf) (Garibaldi, Guaporé, Lagoa Vermelha) | Nome do dono e da localidade, por município | Grátis, sem login. PDF com texto: use Ctrl+F só com o sobrenome. O nome e a localidade podem sair separados no texto, então confira na página | testado em 28/12/2026: voltaram sobrenomes esperados em Guaporé, no volume 2. Os volumes 3 e 4 ninguém testou |
@@ -47,6 +48,18 @@ O livro diz o dia da chegada e a colônia de destino. Tem um índice datilografa
 Exemplo inventado: o índice diz "Jatobá, Bento, 9". A página 9 está na imagem 348.
 
 *Engana* de dois jeitos. Nas páginas lidas de 1857, a família aparece só com o nome do chefe e o número de pessoas; nas de 1859, cada pessoa tem nome e idade. E os nomes estão aportuguesados: teste as variações.
+
+### Chegada a São Leopoldo: quem veio no mesmo grupo
+Dá o dia da chegada à colônia e quem veio junto, até cunhado e enteado com outro sobrenome.
+
+1. Abra o [filme 008162683](https://www.familysearch.org/search/film/008162683?cat=1148359) com a conta aberta e vá pelo número da imagem. O que já foi lido: 22 (folha da direita) a 26, chegada de 15 de janeiro de 1826; 34 a 50, folhas de 1827; 61, março de 1829.
+2. Ache a família. "M" é a mulher e "f" é filho ou filha. Às vezes há idade, ofício, religião, país e uma observação.
+3. Leia também as outras famílias do mesmo dia. O sobrenome do enteado pode estar em letra menor, ao lado do nome.
+4. Tem uma carta, uma lista de navio ou um estudo que cite passageiros? Compare. Vários nomes em comum indicam o mesmo navio.
+
+Exemplo inventado: Bento Jatobá, de 11 anos, não aparece como chefe de família. Está na casa de Gaspar Sabiá, com a palavra "enteado".
+
+*Engana:* muita folha está sem idade e sem país. Os nomes foram aportuguesados: Paul virou Paulo, e Georg, Jorge. O dia é o do registro na colônia, não o da saída da Europa. Não vi índice por nome, e as outras imagens não foram lidas. Testado em 28/12/2026: os nomes de uma carta de passageiros de janeiro de 1826 voltaram nas folhas do dia 15. Dica de [bruschu](https://github.com/bruschu), no [PR 179](https://github.com/jotage0410/genealogia-brasil/pull/179).
 
 ### Colonos de São Leopoldo em 1848, casa por casa
 Mostra a família inteira muito antes do registro civil, com quem veio da Europa e quem nasceu no Brasil.
@@ -157,6 +170,18 @@ Exemplo inventado: a cópia diz que Bento Jatobá, católico, casou com Ana Curi
 
 *Engana* porque a cópia é a leitura de outra pessoa: vale o original. Pelo menos uma imagem de batismo é restrita. Testado em 28/12/2026: comparei um casamento de 1870 nas duas versões. Os outros anos eu não conferi. Dica de [math251](https://github.com/math251), no [PR 163](https://github.com/jotage0410/genealogia-brasil/pull/163).
 
+### Fronteira com o Uruguai: o que o índice não cobre
+O registro civil uruguaio começa em 1879, dez anos antes do nosso. Serve para gente da fronteira que não aparece nos livros daqui.
+
+1. Abra a [coleção do registro civil do Uruguai](https://www.familysearch.org/en/search/collection/1837849) e leia a "Coverage Table" antes de buscar. É um índice de nascimentos, sem imagem.
+2. **Cerro Largo e Rivera, que fazem divisa com o Rio Grande do Sul, não estão na tabela.** Durazno, Flores e Río Negro também não. Dos outros, há só alguns anos: Artigas, 1884 e 1885; Rocha, 1886 a 1899.
+3. Busque o sobrenome também na grafia espanhola, e o primeiro nome em espanhol.
+4. O lugar está fora do índice? Vá aos livros. A [página de Cerro Largo](https://www.familysearch.org/en/wiki/Cerro_Largo,_Uruguay_Genealogy) aponta os livros civis (catálogo 678254) e os da igreja de Melo desde 1797 (catálogo 1803201).
+
+Exemplo inventado: o batismo de João Jatobá não está no Rio Grande do Sul. Procure como Juan Jatoba, e em Melo se a família vivia perto de Jaguarão ou Aceguá.
+
+*Engana* porque o título diz 1879 a 2020, e cada lugar tem só alguns anos. Não achar não quer dizer nada para quem nasceu em Cerro Largo ou Rivera. Lida a tabela em 28/12/2026; os livros de Cerro Largo, ninguém abriu. Dica de [mvpsaraiva](https://github.com/mvpsaraiva), na issue [127](https://github.com/jotage0410/genealogia-brasil/issues/127).
+
 ## Presencial
 
 **Arquivo Público do Estado do Rio Grande do Sul (APERS)**, em Porto Alegre ([apers.rs.gov.br/pesquisa-no-acervo](https://www.apers.rs.gov.br/pesquisa-no-acervo)). Reúne livros originais de tabelionatos, inventários judiciais e grande acervo de registro civil antigo recolhido de cartórios do estado.
@@ -168,6 +193,21 @@ Exemplo inventado: a cópia diz que Bento Jatobá, católico, casou com Ana Curi
 A Diocese de São Pedro do Rio Grande do Sul (Porto Alegre) foi criada em **1848** (antes, o território dependia da Diocese do Rio de Janeiro). Em **1910** foram criadas as dioceses de Pelotas, Santa Maria e Uruguaiana; depois vieram Caxias do Sul (**1934**), Passo Fundo (**1951**) e outras. A página da Arquidiocese de Porto Alegre fica em [arquipoa.com](https://www.arquipoa.com/) (redirecionamento de `arquidiocesepoa.org.br`, conferido em 27/12/2026).
 
 Para famílias de origem **alemã e pomerana**, grande parte dos registros do século 19 e início do 20 está nas comunidades da **Igreja Evangélica de Confissão Luterana (IECLB)** ou da **Igreja Evangélica Luterana do Brasil (IELB)**, e não nos livros católicos. Muitos assentos antigos estão escritos em alemão (às vezes em caligrafia gótica *Kurrent*).
+
+### Evangélicos de São Leopoldo: livros já traduzidos
+Família alemã evangélica do Vale do Sinos não está nos livros católicos. Há livros que trazem os registros da comunidade já em português. O catálogo do FamilySearch mostra três:
+
+- *Livros de registro, comunidade evangélica de São Leopoldo: 1824-1905*, traduzidos e editados por Martin Norberto Dreher;
+- *Primeiras famílias evangélicas de Estância Velha*, de Suzana de Farias;
+- *Comunidade Evangélica de Conventos*, em Lajeado, tradução de Armindo L. Müller, com dados de imigrantes dos vales do Sinos, Caí, Taquari e Rio Pardo.
+
+1. Abra o [catálogo em São Leopoldo](https://www.familysearch.org/en/search/catalog/results?q.place=Brazil%2C%20Rio%20Grande%20do%20Sul%2C%20S%C3%A3o%20Leopoldo) e toque em "Church records". Deu erro? Recarregue a página.
+2. Toque no título e veja onde há exemplar.
+3. Não dá para ler ali? Procure o mesmo título em biblioteca de universidade ou de museu da região e peça a página do sobrenome.
+
+Exemplo inventado: Bento Jatobá, evangélico, nasceu em São Leopoldo em 1845 e não aparece nos batismos católicos. Peça a busca de "Jatobá" no livro de 1824 a 1905.
+
+*Engana:* é tradução, e não a imagem do livro. Visto em 28/12/2026: só os títulos no catálogo. Não abri os livros, e não sei quais picadas cada um cobre. Dica de [bruschu](https://github.com/bruschu), no [PR 178](https://github.com/jotage0410/genealogia-brasil/pull/178).
 
 ### Colônia alemã católica: o casamento pode dizer a aldeia
 O assento traz os pais dos noivos. Quando um deles nasceu na Europa, pode trazer também a aldeia e o bispado. Isso dá o que falta para procurar o batismo lá.
@@ -191,7 +231,7 @@ Exemplo inventado: o noivo Pedro Jatobá, "natural de Aldeia Tal, Bispado de Tre
 - **"Nascido em Campestre" pode ser Salvador do Sul:** em 1900, a área era o "districto de Campestre, sexto de Montenegro", como diz o próprio livro de nascimentos que o FamilySearch guarda como Salvador do Sul (filme 004090677, item 8, 1900 a 1901, lido na imagem em 28/12/2026). O site pode ligar o nome a um Campestre de outro estado. Procure pelos nomes dos pais com o lugar Salvador do Sul, veja também os livros de Montenegro e leia o distrito nas primeiras linhas do assento. Há outros lugares chamados Campestre: confirme pelos pais ou irmãos.
 - **Migração para Santa Catarina e Paraná (1910 a 1960):** muitas famílias gaúchas subiram para o Oeste de SC e Sudoeste/Centro-Oeste do PR. Se a família "veio do Paraná" ou "de Santa Catarina" nos anos 1940, o casamento ou batismo dos pais frequentemente está na Serra ou no Norte do RS.
 - **Sobrenomes italianos e alemães aportuguesados:** os escrivães de colônia mudavam letras com frequência (`Schmitt`/`Ximite`, `Bauer`/`Pauer`, `Zanetti`/`Zanete`, `Bianchi`/`Bianqui`). Teste todas as formas com `ferramentas/grafias.py`.
-- **Fronteira com o Uruguai e a Argentina:** na Campanha e nas Missões, famílias cruzavam a fronteira para batizar, casar ou trabalhar; se o registro some no lado brasileiro, confira paróquias de Rivera, Artigas, Salto, Cerro Largo ou Corrientes no FamilySearch.
+- **Fronteira com o Uruguai e a Argentina:** na Campanha e nas Missões, famílias cruzavam a fronteira para batizar, casar ou trabalhar; se o registro some no lado brasileiro, confira paróquias de Rivera, Artigas, Salto, Cerro Largo ou Corrientes no FamilySearch. Para o Uruguai, veja [o que o índice não cobre](#fronteira-com-o-uruguai-o-que-o-índice-não-cobre).
 - **"São Francisco dos Casais" é Porto Alegre:** no FamilySearch, livros da Matriz e da Catedral de Porto Alegre aparecem com esse nome antigo no título (casamentos 1828 a 1839, batismos 1849 a 1858, entre outros). Não pule. Leia o lugar dentro do texto, porque um deles também traz casamentos de Pedras Brancas, hoje Guaíba.
 - **Havia um juiz ou promotor na história?** Procure o nome nos perfis do [Memorial do Ministério Público](https://www.mprs.mp.br/memorial/) e na [lista histórica de desembargadores do TJRS](https://tjrs.jus.br/site/poder_judiciario/historia/nominata_historica_de_desembargadores). Dão cidades e anos de trabalho. Não cobrem juiz distrital nem juiz de paz. Conferido em 28/12/2026.
 
