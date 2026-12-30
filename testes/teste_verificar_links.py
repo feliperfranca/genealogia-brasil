@@ -19,7 +19,7 @@ class _Handler(http.server.BaseHTTPRequestHandler):
     def do_HEAD(self):
         if self.path == "/ok":
             self.send_response(200)
-        elif self.path == "/so-get":
+        elif self.path in ("/so-get", "/com-cdn", "/cloudflare-200"):
             self.send_response(405)
         elif self.path == "/head-404":
             self.send_response(404)
@@ -46,6 +46,15 @@ class _Handler(http.server.BaseHTTPRequestHandler):
             self.send_response(200)
             self.end_headers()
             self.wfile.write(b"<html><body>Please verify you are human</body></html>")
+        elif self.path == "/com-cdn":
+            self.send_response(200)
+            self.end_headers()
+            self.wfile.write(b'<html><head><script src="https://cdnjs.cloudflare.com/ajax/libs/popper.min.js"></script>'
+                             b'<script src="https://www.google.com/recaptcha/api.js"></script></head><body>Censos</body></html>')
+        elif self.path == "/cloudflare-200":
+            self.send_response(200)
+            self.end_headers()
+            self.wfile.write(b"<html><head><title>Attention Required! | Cloudflare</title></head></html>")
         elif self.path == "/erro503":
             self.send_response(503)
             self.end_headers()
@@ -72,6 +81,7 @@ class VerificarLinks(unittest.TestCase):
             p = Path(t) / "guia.md"
             p.write_text(
                 "Veja [bom](https://arquivo.org/ok) e [Recife](https://pt.wikipedia.org/wiki/Recife_(Pernambuco)).\n"
+                "**Em negrito: [este](https://arquivo.org/negrito)** e *[este](https://arquivo.org/italico).*\n"
                 "Exemplo: https://exemplo.com/x e `https://ignorar.org/inline`.\n"
                 "```\nhttps://ignorar.org/bloco\n```\n"
                 "Modelo: https://site.org/?q=NOME\n",
@@ -80,7 +90,7 @@ class VerificarLinks(unittest.TestCase):
             urls = verificar_links.extrair_urls([p], raiz=Path(t))
             self.assertEqual(
                 sorted(urls.keys()),
-                ["https://arquivo.org/ok", "https://pt.wikipedia.org/wiki/Recife_(Pernambuco)"],
+                ["https://arquivo.org/italico", "https://arquivo.org/negrito", "https://arquivo.org/ok", "https://pt.wikipedia.org/wiki/Recife_(Pernambuco)"],
             )
 
     def test_classifica_respostas_http_reais(self):
@@ -90,6 +100,9 @@ class VerificarLinks(unittest.TestCase):
         self.assertEqual(verificar_links.testar_url(base + "/head-404", timeout=5)[0], "ok")
         self.assertEqual(verificar_links.testar_url(base + "/são-paulo", timeout=5)[0], "ok")
         self.assertEqual(verificar_links.testar_url(base + "/waf", timeout=5)[0], "bloqueado")
+        # Aviso da Cloudflare é bloqueio; página normal que só carrega um arquivo de lá não é
+        self.assertEqual(verificar_links.testar_url(base + "/cloudflare-200", timeout=5)[0], "bloqueado")
+        self.assertEqual(verificar_links.testar_url(base + "/com-cdn", timeout=5)[0], "ok")
         self.assertEqual(verificar_links.testar_url(base + "/sumiu", timeout=5)[0], "quebrado")
         self.assertEqual(verificar_links.testar_url(base + "/erro503", timeout=5)[0], "instavel")
 

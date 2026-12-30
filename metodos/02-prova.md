@@ -34,6 +34,7 @@ Conserte primeiro o que está perto: avós e bisavós. Um erro ali derruba tudo 
 12. **"Filha legítima" impresso no formulário** vale pouco. Escrito à mão pelo padre vale mais.
 13. **Resumo de buscador não é fonte.** Abra a página.
 14. **Resultado igual por cópia.** Duas árvores que beberam da mesma fonte são uma prova só.
+15. **Num casamento, a naturalidade dos pais é um campo fraco.** Quem declara onde o pai e a mãe nasceram é o próprio noivo, de memória, muitas vezes sobre um pai já morto e uma terra que ele nunca viu. "Natural deste Estado" num casamento não prova que a família é dali: prova que o noivo achava que era. Anote como **pista**, por mais limpa que esteja a letra, e procure o **casamento do próprio pai**, onde ele mesmo declarou, ou o **óbito dele**. Discordaram? O casamento dele pesa mais. Depois vem o óbito, se quem declarou convivia com ele. Exemplo inventado: Bento Jatobá casa em 1946 e diz que o pai era "natural deste Estado"; o óbito do pai, de cinco meses antes, diz Alagoas. O ramo é alagoano, e quem parasse no casamento varreria o estado errado por anos. *Engana* nos dois sentidos: se o filho morava com o pai e era adulto, o campo melhora; e um óbito declarado por vizinho ou por funcionário do hospital pode ser tão ruim quanto. Olhe sempre **quem foi o declarante**, que o assento diz. Testado em 29/12/2026, uma vez, nos dois papéis lidos na imagem, com cinco meses entre eles: o óbito estava certo. Dica de [araujogbs](https://github.com/araujogbs), no [PR 230](https://github.com/jotage0410/genealogia-brasil/pull/230).
 
 ## A ficha já estava pronta: como medir o que ela vale
 
@@ -72,6 +73,27 @@ Dois homens com o mesmo nome no mesmo lugar? Faça uma linha para cada registro 
 
 O contrário também: dois casamentos com os mesmos pais mostram que é um homem só, casado duas vezes.
 
+### Um casal ou dois? Ponha os filhos em fila
+Cada batismo dá um nome diferente ao pai. É um homem só, escrito de vários jeitos, ou são dois casais? A fila dos nascimentos ajuda a responder.
+
+1. Junte os batismos dos dois "casais" numa tabela só, com o nascimento, o pai, a mãe, os padrinhos e o lugar, como está no papel.
+2. Ponha em ordem de **nascimento**, não de batismo. O papel só diz a idade? Faça a conta.
+3. Olhe o espaço entre um filho e o seguinte. Menos de nove meses, e não são gêmeos? São duas mães, ou uma das datas está errada. Abra as duas imagens.
+4. Encaixou tudo? Veja o que se repete: a mãe, os padrinhos, o sítio.
+5. Fila que encaixa **e** padrinho ou sítio repetido: trate como um casal só, com nível **provável**, e guarde as outras formas do nome do pai.
+
+Exemplo inventado:
+
+| Nasceu | Pai | Mãe | Padrinhos |
+|---|---|---|---|
+| março de 1821 | Simão Jatobá | Olívia Maria | Gaspar Sabiá e Clara Sabiá |
+| janeiro de 1823 | Simão Curió | Olívia da Luz | Gaspar Sabiá e Clara Sabiá |
+| novembro de 1824 | Simão da Cruz | Olívia Maria | Tomé Ipê e Clara Sabiá |
+
+São três nomes para o pai, mas os filhos cabem numa fila só, e a madrinha é a mesma. Deve ser um casal.
+
+*Engana:* fila que encaixa não prova sozinha, porque dois casais com poucos filhos também cabem nela. E a conta apertada também não prova que são dois: a idade da criança no batismo pode estar errada, ainda mais num livro copiado depois. Testado em dezembro de 2026, na imagem: em seis batismos o pai tinha cinco nomes, e a esposa, os padrinhos e a fila indicaram um casal só. Em outro caso, com duas meninas a menos de seis meses uma da outra, a dúvida continua. Dica de [viniciusdsandrade](https://github.com/viniciusdsandrade), no [PR 362](https://github.com/jotage0410/genealogia-brasil/pull/362).
+
 ## Para não trocar de pessoa
 Todos com família inventada.
 
@@ -82,10 +104,17 @@ Todos com família inventada.
 - **A idade da testemunha que vira.** O papel onde a pessoa só é testemunha não diz os pais, mas pode dar a idade. Pegue o mesmo nome em vários registros do mesmo ano e anote data, idade, ofício e assinatura. Gaspar Ipê tem 22 anos em 8 de janeiro e 23 em 2 de fevereiro: fez anos nesse meio-tempo. Se o nascimento que você tem é de 24 de janeiro, combina. Fica como **provável**. *Engana* porque muita idade era dita por alto: só vale com idades que seguem certas em vários papéis, e sem outro do mesmo nome nos nascimentos daquele lugar. Se falta livro ou ano, não dá para dizer que não havia outro. Testado em um livro francês de 1858 a 1873, em um caso. Dica de [henriquedpl](https://github.com/henriquedpl), no [PR 149](https://github.com/jotage0410/genealogia-brasil/pull/149).
 - **O último papel antes de partir.** Quem emigrou some dos registros da aldeia. O último em que ele assina dá a data mais antiga da viagem; o primeiro no Brasil dá a mais nova. Procure a chegada entre as duas. *Engana* porque ele pode só ter deixado de ser chamado: quando muda o prefeito ou o escrivão, mudam as testemunhas de sempre. Dica de [henriquedpl](https://github.com/henriquedpl), no [PR 149](https://github.com/jotage0410/genealogia-brasil/pull/149).
 
+- **O batismo que serve, na aldeia vizinha.** O índice mostra uma Rita Curió nascida no ano certo, a poucos quilômetros. Antes de ligar os pais dela à sua árvore, procure com quem **aquela** Rita casou e quando morreu.
+  1. Busque o nome com a aldeia do batismo, sem pôr o marido que você conhece.
+  2. Se for na Alemanha, faça a mesma busca no [GEDBAS](https://gedbas.genealogy.net/). Abra a ficha e compare o dia do nascimento, os casamentos e a morte.
+  3. Faça o mesmo com a aldeia onde o seu casal morava. O livro de famílias de lá pode dar o casamento certo.
+
+  Exemplo inventado: a sua Rita Curió teve filhos com Bento Jatobá em 1820. A Rita batizada na aldeia vizinha casou com outro em 1808 e com um terceiro em 1819. São duas mulheres, e os pais da segunda saem da árvore. *Engana* porque o GEDBAS é árvore feita por outra pessoa: serve para levantar a dúvida, e o registro decide. Não achar outro casamento também não prova que é a mesma. Testado em 29/12/2026, em um caso do vale do Mosela: a ligação, que também estava na árvore coletiva do FamilySearch, caiu. Dica de [Anamolia](https://github.com/Anamolia), no [PR 249](https://github.com/jotage0410/genealogia-brasil/pull/249).
+
 ## A data não bate: ainda pode ser a pessoa
 No Brasil, a data do papel muitas vezes não é a do nascimento.
 
-- **Registro feito anos depois.** Um [decreto de 1931](https://legis.senado.leg.br/norma/437557/publicacao/15619002) mandou registrar, sem multa, quem nasceu desde 1889 e não tinha registro. O adulto ia ao cartório e dizia ele mesmo quando nasceu.
+- **Registro feito anos depois.** Um [decreto de 1931](https://legis.senado.leg.br/norma/437557/publicacao/15619002) mandou registrar, sem multa, quem nasceu desde 1889 e não tinha registro. O adulto ia ao cartório e dizia ele mesmo quando nasceu. Houve outras janelas, de 1914 a 1949: veja [em que anos procurar](07-certidoes.md#registrado-depois-de-grande-em-que-anos-procurar).
 - **Idade no óbito e no casamento** é a que alguém falou na hora.
 - **Dia do batismo, do registro e do nascimento** são três datas. A árvore às vezes guarda a errada.
 
@@ -100,6 +129,25 @@ Por isso:
 De onde vem o "5": numa família da Bahia, em 18 de 19 casos com dois papéis da mesma pessoa a diferença foi de até 5 anos. É pouca gente, então use como guia, não como lei.
 
 *Engana* ao contrário também: dois irmãos podem ter o mesmo nome, porque o primeiro morreu. A diferença pode ser de 2 anos ou de 10. Procure o óbito do mais velho.
+
+## De-para: conferir a sua árvore contra a coletiva
+A árvore coletiva serve para **corroborar e apontar onde olhar**. Compare pessoa por pessoa, numa tabela.
+
+| Antepassado | Situação | Sua prova | O que difere | Código da ficha |
+|---|---|---|---|---|
+| Bento Jatobá | diverge | provado | ano de nascimento | (só na sua cópia) |
+
+1. Uma linha por antepassado. Situações: **confere**, **diverge**, **só lá**, **só na minha**.
+2. "Confere" não sobe o nível: o nível vem do seu documento.
+3. Diverge: procure o papel. Grafia diferente, anote as duas.
+4. Só lá: é pista. Abra as fontes da ficha antes de trazer.
+5. Sugestão de registro com nome parecido não é prova. Abra e exija pai, mãe, cônjuge ou lugar.
+
+A tabela tem dado de família: fica com você, fora do repositório.
+
+Testado em 29/12/2026, com 55 antepassados: a maioria conferiu, alguns divergiram em grafia ou ano, e houve gente só de um lado.
+
+Quando engana: se você mesmo lançou o dado na árvore coletiva, "confere" é a sua própria cópia. Dica de [virgiliojr94](https://github.com/virgiliojr94).
 
 ## O zero
 "Não achei" só vale com a lista do que foi procurado: palavras, grafias, anos e livros. Teste a busca com um registro que você sabe que existe, **no mesmo livro ou filme**. Número de filme digitado errado também dá zero, e a tela é igual. Conte quantos registros de um sobrenome comum há naquele ano: sem cobertura, a ausência não diz nada.

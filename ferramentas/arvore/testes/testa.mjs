@@ -82,12 +82,24 @@ async function testa(b, arq, [tela, width, height]) {
   const semLugar = await p.evaluate(async l => { const r = []; for (const s of l) { vaiLugar(s); await new Promise(f => setTimeout(f, 30)); if (estado.modo !== 'mapa' || painel.hidden || !painel.innerText.includes(D.lugares.find(x => x.slug === s).nome)) r.push(s); } fechaPainel(); return r; }, n.lugares);
   ok(!semLugar.length, `lugares que não abriram: ${semLugar}`);
 
+  // a imagem para salvar: abre, é grande e tem desenho, nos quatro jeitos
+  for (const m of MODOS) {
+    const r = await p.evaluate(async m => { modo(m); await new Promise(f => setTimeout(f, 300)); try { const x = await imagem.faz(), b = await createImageBitmap(x.arquivo), c = document.createElement('canvas'); c.width = 200; c.height = 150; const g = c.getContext('2d'); g.drawImage(b, 0, 0, 200, 150); const d = g.getImageData(0, 20, 200, 130).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i] + d[i + 1] + d[i + 2] < 700) n++; return { tipo: x.arquivo.type, nome: x.nome, w: b.width, n }; } catch (e) { return { erro: e.message }; } }, m);
+    ok(!r.erro && r.tipo === 'image/png' && r.nome.includes(`-${m}-`) && r.w >= width * 1.5 && r.n > 60, `${m}: a imagem para salvar saiu errada: ${JSON.stringify(r)}`);
+  }
+
   // as chaves de pistas e irmãos
   await p.evaluate(() => $('[data-modo=arvore]').click()); await esp(300);
   const chaves = await p.evaluate(() => { const c = () => $('#svgArvore').querySelectorAll('.cel').length, a = estado.pistas, i = estado.irmaos, n0 = c(); $('#bPistas').click(); const x = estado.pistas !== a; const n1 = c(); $('#bPistas').click(); $('#bIrmaos').click(); const y = estado.irmaos !== i; $('#bIrmaos').click(); return [x, y, n0, n1, c()]; });
   ok(chaves[0] && chaves[1], 'as chaves de pistas e irmãos não mudaram');
   const temPista = await p.evaluate(() => [...PES.keys()].some(q => ePista(q))); await esp(300);
   if (temPista) ok(chaves[3] < chaves[2] || chaves[4] >= chaves[2], 'esconder as pistas não tirou ninguém da árvore');
+
+  // o irmão só tem o resumo, e a dúvida da data está nele: nascimento, se é "cerca de", morte e limite da morte
+  const duvida = (await p.evaluate(() => ['cerca de 1859 a 1921', 'cerca de 1859, morreu antes de 1921', 'nasceu em 1859, morreu por volta de 1921', 'batizada por volta de 1859, morreu antes de 1921', 'batizada em 1859, morreu em 1921'].map((anos, i) => {
+    const v = datas.confere().vidaIrm({ pos: 2, i: `teste${i}`, anos }), a = t => t == null ? '-' : Math.floor(t); return [a(v.nasc), v.nascTipo === 'cerca', a(v.morte), a(v.alto)].join(' ');
+  }))).join(', ');
+  ok(duvida === '1859 true 1921 -, 1859 true - 1921, 1859 false 1921 -, 1859 true - 1921, - false 1921 -', `datas: o resumo do irmão foi lido errado: ${duvida}`);
 
   // as abas e os botões dentro delas
   for (const a of n.abas) if (a !== 'arvore') {
@@ -102,6 +114,21 @@ async function testa(b, arq, [tela, width, height]) {
       ok(r, `${a}: o botão ${i} não levou a lugar nenhum`);
     }
     await p.evaluate(() => { if (visor.open) visor.close(); fechaPainel(); });
+  }
+
+  // o botão de copiar leva a história inteira, sem sobra de código, e tem saída quando o navegador não deixa copiar
+  if (n.abas.includes('historias')) {
+    const f = await p.evaluate(async () => {
+      const r = [], espera = ms => new Promise(x => setTimeout(x, ms)), velho = document.execCommand; let foi = null;
+      const area = v => Object.defineProperty(navigator, 'clipboard', { configurable: true, value: v });
+      area({ writeText: async t => { foi = t; } });
+      for (const h of HIST) { vaiHist(h.slug); for (const b of $$('#hist [data-copiar]')) { foi = null; b.click(); await espera(20); if (!foi || !foi.includes(semLinks(h.titulo)) || /\[\[|undefined|\[object/.test(foi) || !b.textContent.startsWith('Copiado')) r.push(h.slug); } }
+      const b = $('#hist [data-copiar]'); area(undefined);
+      document.execCommand = () => { foi = document.activeElement.value; return true; }; foi = null; b.click(); await espera(20); if (!foi) r.push('jeito antigo');
+      document.execCommand = () => false; b.click(); await espera(20); if (!b.textContent.startsWith('Não')) r.push('aviso de falha');
+      document.execCommand = velho; delete navigator.clipboard; return r;
+    });
+    ok(!f.length, `copiar a história para o WhatsApp falhou: ${f}`);
   }
 
   // os filtros dos documentos batem com os dados

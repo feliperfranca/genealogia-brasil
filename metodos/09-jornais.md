@@ -50,6 +50,31 @@ Testado em 27/12/2026 no Almanak Laemmert: uma frase com 12 ocorrências caiu pa
 
 Engana quando a página não repete o nome do lugar: a lista de uma cidade pode continuar da página anterior. Zero com uma palavra só não descarta. Teste duas ou três, e a grafia antiga do lugar. Deu ocorrência com o seu lugar? Aí vale abrir e ler.
 
+### O zero da contagem: espere, e use dois controles
+
+Enquanto o site soma, a tabela das décadas aparece com **0** em todas as linhas, igual a um resultado vazio de verdade. Quem anota nessa hora guarda um zero que não existe.
+
+1. Espere a tela **parar de mudar**: leia a tabela, conte uns segundos, leia de novo. Só vale quando duas leituras seguidas derem o mesmo número.
+2. Faça um **controle positivo**: uma palavra que com certeza está naquele jornal, como o nome da cidade onde ele era impresso. Veio número alto? A soma está funcionando.
+3. Faça um **controle negativo**: uma frase inventada, como `"Zzqx Jatobazeiro"`. Tem que dar zero. Deu número? Você está lendo outra coisa na tela.
+4. Só então anote o seu resultado, com a data.
+
+**Exemplo inventado:** `"Jatobá Curió" Serra Azul` mostra 0 em todas as décadas, e a pesquisa conclui que a família nunca aparece ligada a Serra Azul. Refeita com calma, a mesma busca devolve 130 páginas. A conclusão era o contrário do que o acervo diz.
+
+**O que testamos:** em 29/12/2026, no *Diario de Pernambuco*, uma busca de sobrenome mais município foi anotada como zero e, refeita com os dois controles, devolveu 130 páginas. Uma frase inventada deu zero em todos os 17 acervos do jornal, como se espera. Dica de [gabrielfirminus-cmd](https://github.com/gabrielfirminus-cmd), no [PR 294](https://github.com/jotage0410/genealogia-brasil/pull/294).
+
+**Quando engana:** o zero de verdade também existe. Alguns títulos mostram a frase "Sem ocorrências", e outros deixam só a tabela zerada, que é exatamente o que aparece enquanto carrega. Com a tabela zerada e sem a frase, quem separa uma coisa da outra é o controle negativo.
+
+### A página também existe em PDF, por endereço
+
+Cada página digitalizada tem um PDF em `hemeroteca-pdf.bn.gov.br/CODIGO/perCODIGO_ANO_EDICAO.pdf`, com o texto lido por máquina dentro. Buscadores indexam esses arquivos, então procurar a frase com `site:hemeroteca-pdf.bn.gov.br` às vezes mostra o trecho do texto automático e leva direto à edição.
+
+**Exemplo inventado:** `"Jatobá Curió" site:hemeroteca-pdf.bn.gov.br` devolve `hemeroteca-pdf.bn.gov.br/128066/per128066_1901_00252.pdf`, e no resumo aparece uma linha de processo com o nome. É a edição 252 de 1901.
+
+**O que testamos:** em 23 e 29/12/2026, a busca por buscador devolveu endereços nesse formato, com trecho de texto automático citando um sobrenome e um município na mesma página. **Baixar o PDF não funcionou**: as tentativas caíram antes de o arquivo chegar, e não sabemos se a causa é o servidor ou a rede de quem tentou. Abrir no navegador, não testamos.
+
+**Quando engana:** o resumo do buscador junta linhas distantes da mesma página, então o nome e o lugar podem não ter relação nenhuma; e o índice do buscador cobre só parte do acervo. Dica de [gabrielfirminus-cmd](https://github.com/gabrielfirminus-cmd), no [PR 294](https://github.com/jotage0410/genealogia-brasil/pull/294).
+
 ## Opcional: pela rua ou pelo trabalho
 Gasta muito. Só use quando a busca pelo nome falhou **e** você já sabe, por um papel, a rua com número, a loja ou a fábrica. Com "lavrador" e nome de cidade não adianta.
 
@@ -70,7 +95,7 @@ Achou? Confirme com um segundo dado, porque a casa e a firma tinham mais gente.
 - **Assinantes** de jornal literário.
 
 ## Nota de falecimento, missa e agradecimento
-Quando o convite ou o agradecimento traz a lista de quem assina, ele pode dar marido ou mulher, filhos, genros, irmãos e sobrinhos de uma vez. Serve para descobrir parentes e, por eles, chegar aos pais de quem travou.
+Quando o convite ou o agradecimento traz a lista de quem assina, ele pode dar marido ou mulher, filhos, genros, irmãos e sobrinhos de uma vez. Serve para descobrir parentes e, por eles, chegar aos pais de [quem travou](22-pessoa-travou-lados.md).
 
 1. Comece pela data da morte. Sem data, use o intervalo em que a pessoa some dos papéis.
 2. Leia os dias seguintes e também os de cerca de um mês e de um ano depois: há missa de sétimo dia, de trigésimo e de aniversário.
@@ -83,6 +108,19 @@ Exemplo inventado: o convite para a missa de Bento Jatobá é assinado pela viú
 *Engana* porque a ordem dos nomes não diz o parentesco, nota paga sai mais para quem tinha dinheiro, e quem estava brigado ou longe pode faltar. Recente, a lista traz gente viva: essa não se guarda nem se pesquisa.
 
 **Não testei** o passo a passo inteiro. O que já foi usado neste guia é que agradecimentos, missas e convites rendem mais que notícia. Dica de [virgiliojr94](https://github.com/virgiliojr94), no [PR 112](https://github.com/jotage0410/genealogia-brasil/pull/112).
+
+## Lista de votantes: a idade e o pai, nos anos 1870
+Serve para achar o pai de um homem adulto e para ver se havia outro com o mesmo nome na paróquia. A [lei de 20 de outubro de 1875](https://www2.camara.leg.br/legin/fed/decret/1824-1899/decreto-2675-20-outubro-1875-549763-publicacaooriginal-65281-pl.html) mandava pôr na lista idade, estado civil, profissão, se sabia ler, **filiação**, domicílio e renda, e publicar no jornal, se houvesse no município.
+
+1. Descubra a paróquia da família naquele ano. Ela pode ter mudado de nome.
+2. Na Hemeroteca, abra a busca por local, escolha o estado e a década de 1870 e procure `"qualificados votantes"`. Tente também `"lista geral"` e o nome da paróquia, na grafia da época: `parochia`.
+3. A lista vem por quarteirão, um pedaço da paróquia, em ordem do primeiro nome. A ordem recomeça em cada um: olhe todos.
+4. Leia **até o fim**. "Continúa" quer dizer que o resto está em outra edição.
+5. Anote todos os de nome igual ou parecido, com idade, estado civil e pai. Calcule o ano de nascimento e compare com o batismo.
+
+Exemplo inventado: a lista de 1878 diz "Bento Jatobá, 41 annos, casado, lavrador, não sabe ler, filho de Simão Jatobá". Há um batismo de Bento, filho de Simão, em 1836, e nenhum outro Bento Jatobá na lista. O pai do votante está escrito. Que ele é o marido de Rita Curió, a lista não diz: fica como **provável** até vir outro papel.
+
+*Engana* porque falta muita gente. Mulher não entra. Pela [lei de 1846](https://www2.camara.leg.br/legin/fed/leimp/1824-1899/lei-387-19-agosto-1846-555122-publicacaooriginal-83186-pl.html), ficavam fora os menores de 25 anos (menos os casados maiores de 21 e alguns outros), o filho que morava com o pai, o criado e quem não tinha a renda mínima. O homônimo pode estar na paróquia vizinha. Testado em 28/12/2026: uma lista em duas edições seguidas, com mais de 400 nomes lidos um a um, e a idade e o pai bateram com um batismo. Chegamos ao jornal por uma transcrição já pronta. Em 29/12/2026 a busca do passo 2 foi testada **só até a contagem**, no *Diario de Pernambuco*, com um município do Agreste: `"qualificados votantes"` e o nome do município deram 93 páginas, 51 delas nos anos 1860, e `"lista geral"` com `votantes` e o município, 47. Nenhuma página foi aberta, e as palavras podem estar em notícias diferentes da mesma folha. Mas as décadas já dizem por onde começar. A contagem é de [gabrielfirminus-cmd](https://github.com/gabrielfirminus-cmd), no [PR 295](https://github.com/jotage0410/genealogia-brasil/pull/295). Dica de [felipewilliam2](https://github.com/felipewilliam2), na issue [167](https://github.com/jotage0410/genealogia-brasil/issues/167).
 
 ## Data da morte pelo jornal
 - **"Faleceu ontem"** conta a partir da carta ou da notícia, não do jornal. Suba a coluna até achar a data da carta: o jornal pode ser de semanas depois.
@@ -136,6 +174,31 @@ python3 ferramentas/processo.py 0003741 2019 2 00 0000
 ```
 
 A consulta do tribunal mostra partes, datas e se os autos foram eliminados. Veja isso antes de pedir vista.
+
+## Jornais paulistas de assinatura: o que a busca grátis já diz
+*O Estado de S. Paulo* e a *Folha* não estão na Hemeroteca. Os dois têm acervo próprio, com busca por palavra lida por máquina. Abrir a página costuma pedir assinatura, mas o resultado da busca já ajuda.
+
+**[Acervo Estadão](https://acervo.estadao.com.br)**, de 1875 até hoje. Serve para a coluna "Falecimentos" (nome, idade, pais, cônjuge, filhos casados com o nome dos genros, cemitério), missas de 7º dia, listas de reservistas, notícias do Fórum e anúncios.
+1. Busque o nome entre aspas, ou o sobrenome raro. O resultado mostra a data e a página, e um gráfico por década diz quantas vezes o nome aparece.
+2. Os resultados vêm 10 por vez. Se a troca de página ou de busca travar, recarregue a página.
+3. Ao abrir a página, a palavra fica marcada em vermelho.
+4. A página inteira passada de uma vez na leitura automática sai quase vazia. Recorte a imagem em faixas e leia cada uma.
+
+**[Acervo Folha](https://acervo.folha.com.br)**, a *Folha de S.Paulo* e as *Folhas da Manhã* e *da Noite*, de 1921 em diante.
+1. Use o campo "Exatamente esta frase", um nome por vez. Dá para limitar o período.
+2. Sem abrir, a lista mostra a data e o número da edição. Cada resultado tem um código de página no link (o parâmetro `anchor`).
+3. Dois nomes buscados em separado deram o mesmo código? Estão na mesma página: bom sinal de nota de falecimento ou de missa da família.
+4. Para ler, vá a uma biblioteca com acesso ou peça a um assinante.
+
+**Exemplo inventado:** "João Jatobá" aparece em três edições logo depois da morte dele. "Maria Imbuia" aparece uma vez só, com o mesmo código de página da segunda. No Estadão, a coluna diz "JOÃO JATOBÁ. Faleceu ontem, aos 80 anos, filho de... casado com d. Maria Imbuia Jatobá. Deixa os filhos...".
+
+**Quando engana:**
+- Depois de algumas buscas, aparece o aviso de assinatura. Pare aí, sem contornar.
+- A busca é por frase exata: nome cortado ou mal lido não aparece. Anúncio de missa em letra enfeitada quase nunca entra na leitura: zero não prova nada.
+- Mesma página não é mesma nota.
+- No Estadão, os resultados de 1940 a 1945 vêm marcados "período de intervenção". A coluna de falecimentos de fim dos anos 1970 pode dizer só "deixa filhos, genros, noras", sem os nomes.
+
+Usado em 28/12/2026, nos dois acervos, com sobrenomes raros. Dica de [helommr](https://github.com/helommr), no [PR 165](https://github.com/jotage0410/genealogia-brasil/pull/165).
 
 ## Almanaques e relatórios
 - **Almanaque**: profissão, rua, patente, irmandade. Procure a lista de sinais nas primeiras páginas: pode ser medalha ou título.

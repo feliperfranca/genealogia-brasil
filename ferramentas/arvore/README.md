@@ -47,7 +47,7 @@ A página protege quem está vivo:
 - Marque a pessoa com `"vivo": true`.
 - De quem está vivo, só o nome, o sexo e os irmãos entram na página. Irmão vivo também só leva nome e sexo. Datas, lugares, fatos e textos da ficha ficam de fora.
 - O papel dessa pessoa nos documentos também sai, com um aviso. O documento fica. Se for o registro de nascimento dela, a data continua à vista: o melhor é não incluir esse documento.
-- Se não há notícia da morte e a pessoa nasceu há menos de 110 anos, o programa trata como viva e avisa. Se ela já morreu e você não sabe a data, escreva `"morte": {"texto": "Já morreu"}`.
+- Se não há notícia da morte e a pessoa nasceu há menos de 110 anos, o programa trata como viva e avisa. Em "entre 1900 e 1950", vale o último ano; "depois de 1900" vale como sem data. Se ela já morreu e você não sabe a data, escreva `"morte": {"texto": "Já morreu"}`.
 - O mesmo vale para irmãos, tios e outros parentes.
 
 O botão **Esconder vivos** tira os nomes da tela. Mas eles continuam dentro do arquivo. Para mandar a página a alguém, use a opção abaixo.
@@ -142,9 +142,10 @@ O que cada campo quer dizer:
 - `titulo`: vem antes do nome, como "Padre" ou "Capitão".
 - `id`: o código da pessoa no FamilySearch, se houver. Vira um link na ficha.
 - `lugar` e `docs`: usam o `slug` do lugar e do documento. Slug é um apelido curto, sem espaço e sem acento.
-- `anos`: o resumo que aparece embaixo do nome. Formas que a página entende: `1901 a 1980`, `cerca de 1901 a 1980`, `nasceu em 1901`, `morreu em 1950`, `batizado em 1890`, `batizado em 1868, morreu em 1940`, `citado em 1900`, `1901, morreu bebê`.
+- `anos`: o resumo que aparece embaixo do nome. Formas que a página entende: `1901 a 1980`, `cerca de 1901 a 1980`, `nasceu em 1901`, `morreu em 1950`, `batizado em 1890`, `batizado em 1868, morreu em 1940`, `citado em 1900`, `1901, morreu bebê`. A data tem dúvida? Escreva a dúvida: `cerca de 1901`, `morreu antes de 1950`, `nasceu em 1901, morreu antes de 1950`, `cerca de 1901, morreu por volta de 1950`.
 - `passo`: a prova da ligação entre a pessoa e o filho ou a filha. `por_que` diz como se sabe. `contra` diz o que pesa contra. `falta` diz o que procurar.
 - `fatos`: escreva no presente e comece pelo verbo, como "Nasce em", "É batizado em", "Casa com", "Mora em", "Vai para", "Morre em". As Datas e o Mapa usam essas palavras.
+- `conjuge` e `filhos`: só na posição 1. Listas com `nome`, `sexo` e `vivo`. Aparecem na vista Árvore.
 - `irmaos`: os irmãos da pessoa. Campos: `nome`, `sexo`, `vivo`, `anos`, `nivel`, `nota` e `filhos`. Meio-irmão leva `"lado": "pai"` ou `"lado": "mae"`. Em `par`, ponha o nome da outra mãe ou do outro pai, igual ao que está em `pares`.
 - `pares`: outras pessoas com quem o antepassado teve filhos. Campos: `nome`, `sexo`, `anos`, `nivel`, `por_que`, `contra`, `falta` e `historia`.
 - `irmaos_e_filhos`: outros parentes que só aparecem na ficha. Campos: `nome`, `relacao` e `nota`.
@@ -225,6 +226,8 @@ Opcional. Sem ele, a aba Histórias não aparece.
 }
 ```
 
+O botão "Copiar para o WhatsApp" leva a história inteira como texto, com negrito e itálico do WhatsApp, o que ainda não é certo e as fontes. Os links viram texto comum e as fotos ficam de fora. Com "Esconder vivos" ligado, o texto copiado também sai sem os nomes.
+
 `quem` diz quem aparece no alto da história. `liga` diz em que fichas ela aparece.
 
 Tipos de bloco:
@@ -283,6 +286,12 @@ Ideia de [rodrigoleonessa](https://github.com/rodrigoleonessa), na [issue 68](ht
 ## Tamanho do arquivo
 
 As fotos vão dentro da página. Se o arquivo passar de 15 MB, o programa tenta encolher as fotos usando o que estiver instalado no computador: `sips` (no macOS), `magick` ou `convert` (ImageMagick) ou `ffmpeg`. Se nenhum deles estiver disponível, ele avisa e deixa as fotos no tamanho original. Nesse caso, encolha as fotos antes.
+
+## Salvar como imagem
+
+O botão **Salvar imagem**, na barra de baixo, guarda um PNG grande do que está na tela: o mesmo jeito de ver, o mesmo zoom, os mesmos ramos abertos. A legenda vai junto se estiver aberta. Os botões não vão. Para a árvore inteira, clique antes em **Tudo**.
+
+A imagem é feita no próprio navegador, sem internet. Os nomes de quem está vivo saem nela se estiverem à mostra. Vai mandar para alguém? Clique antes em **Esconder vivos**: o nome do arquivo ganha `sem-vivos`.
 
 ## Impressão e PDF
 
